@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>day30</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        async function getData() {
+            try {
+                let response = await fetch("http://localhost:3000/data", { method: "GET" });
+                if (!response.ok) {
+                    throw new Error("Data not found");
+                }
+                let data = await response.json();
+                printData(data);
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        function printData(data) {
+            const table = document.createElement("table");
+
+            // Define headings to display
+            const headings = ["id", "title", "price", "description", "category", "image"];
+
+            // Create thead
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+
+            headings.forEach(heading => {
+                const th = document.createElement("th");
+                th.innerText = heading;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+
+            // Create tbody
+            const tbody = document.createElement("tbody");
+            data.forEach(item => {
+                const row = document.createElement("tr");
+
+                headings.forEach(key => {
+                    const td = document.createElement("td");
+
+                    if (key === "image") {
+                        const img = document.createElement("img");
+                        img.src = item[key];
+                        img.width = 100;
+                        td.appendChild(img);
+                    } else {
+                        td.innerText = item[key];
+                    }
+
+                    row.appendChild(td);
+                });
+
+                tbody.appendChild(row);
+            });
+
+            // Append to table
+            table.appendChild(thead);
+            table.appendChild(tbody);
+            document.body.appendChild(table);
+        }
+
+        getData();
+    </script>
+</body>
+</html>
